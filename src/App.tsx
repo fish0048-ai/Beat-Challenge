@@ -1,24 +1,44 @@
-import { useState } from 'react'
+import { memo, useCallback, useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 
+type LogoLinkProps = {
+  href: string
+  src: string
+  alt: string
+  className: string
+}
+
+const LOGOS: LogoLinkProps[] = [
+  { href: 'https://vite.dev', src: viteLogo, alt: 'Vite logo', className: 'logo' },
+  { href: 'https://react.dev', src: reactLogo, alt: 'React logo', className: 'logo react' },
+]
+
+const LogoLink = memo(function LogoLink({ href, src, alt, className }: LogoLinkProps) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer">
+      <img src={src} className={className} alt={alt} loading="lazy" />
+    </a>
+  )
+})
+
 function App() {
   const [count, setCount] = useState(0)
+  const handleIncrement = useCallback(() => {
+    setCount((value) => value + 1)
+  }, [])
 
   return (
     <>
       <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+        {LOGOS.map((logo) => (
+          <LogoLink key={logo.href} {...logo} />
+        ))}
       </div>
       <h1>Vite + React</h1>
       <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
+        <button type="button" onClick={handleIncrement}>
           count is {count}
         </button>
         <p>
